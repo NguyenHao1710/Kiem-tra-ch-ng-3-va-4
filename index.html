@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm Tra Trắc Nghiệm - Chương 3 & Chương 4 (20 Câu)</title>
+    <style>
+        :root {
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --success-bg: #dcfce7;
+            --success-border: #16a34a;
+            --error-bg: #fee2e2;
+            --error-border: #dc2626;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 16px;
+        }
+        .wrap {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+        }
+        h1 {
+            margin: 0 0 6px;
+            font-size: 22px;
+            color: var(--primary);
+            text-align: center;
+        }
+        .sub {
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+        .meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+        .student-box {
+            background: #eff6ff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        .student-box-title {
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        .student-form {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 0.9fr;
+            gap: 12px;
+        }
+        @media (max-width: 680px) {
+            .student-form { grid-template-columns: 1fr; }
+        }
+        .field-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #1e293b;
+        }
+        .field-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #94a3b8;
+            border-radius: 8px;
+            font-size: 15px;
+            background: #fff;
+        }
+        .q-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+            background: #ffffff;
+        }
+        .q-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .opt-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 11px 14px;
+            margin-bottom: 8px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            background: #f8fafc;
+            color: var(--text);
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .opt-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+        .opt-btn.selected {
+            border-color: var(--primary);
+            background: #dbeafe;
+            font-weight: 600;
+        }
+        .opt-btn.correct {
+            background: var(--success-bg);
+            border-color: var(--success-border);
+            color: #14532d;
+            font-weight: 600;
+        }
+        .opt-btn.wrong {
+            background: var(--error-bg);
+            border-color: var(--error-border);
+            color: #7f1d1d;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .btn-main {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-main:hover { background: var(--primary-hover); }
+        .btn-sec {
+            background: #e2e8f0;
+            color: var(--text);
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn-sec:hover { background: #cbd5e1; }
+        .result-box {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 10px;
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+        }
+        .history-panel {
+            margin-top: 24px;
+            padding: 16px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+        }
+        .history-panel h3 {
+            margin: 0 0 10px;
+            font-size: 16px;
+            color: var(--text);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            background: #fff;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 8px 10px;
+            text-align: left;
+        }
+        th { background: #e2e8f0; font-weight: 600; }
+        .badge {
+            font-family: monospace;
+            background: #e2e8f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .save-status {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>BÀI KIỂM TRA TRẮC NGHIỆM (20 CÂU)</h1>
+    <div class="sub">Ngân hàng 60 câu (30 câu Chương 3 + 30 câu Chương 4) • Mỗi lượt bốc & tráo ngẫu nhiên 20 câu và 4 đáp án</div>
+
+    <div class="meta-bar">
+        <div>Mã bộ đề: <span class="badge" id="exam-code">---</span></div>
+        <div>Đã chọn: <strong id="answered-count">0</strong> / 20 câu</div>
+        <div id="score-live">Trạng thái: Đang làm bài</div>
+    </div>
+
+    <div class="student-box">
+        <div class="student-box-title">Thông Tin Sinh Viên (Bắt buộc khai báo Họ tên & MSSV)</div>
+        <div class="student-form">
+            <div class="field-group">
+                <label for="sv-name">Họ và tên sinh viên *</label>
+                <input type="text" id="sv-name" placeholder="Ví dụ: Nguyễn Văn A" required>
+            </div>
+            <div class="field-group">
+                <label for="sv-id">Mã số sinh viên (MSSV) *</label>
+                <input type="text" id="sv-id" placeholder="Ví dụ: 26140001" required>
+            </div>
+            <div class="field-group">
+                <label for="sv-class">Lớp</label>
+                <input type="text" id="sv-class" placeholder="Ví dụ: 26CVL2">
+            </div>
+        </div>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <div class="actions">
+        <button class="btn-main" id="submit-btn" onclick="submitExam()">Nộp bài & Chấm điểm</button>
+        <button class="btn-sec" onclick="generateNewExam()">Tạo bộ đề tráo mới</button>
+        <button class="btn-sec" onclick="exportCSV()">Tải kết quả (.CSV)</button>
+        <button class="btn-sec" onclick="clearHistory()">Xóa lịch sử lưu máy</button>
+    </div>
+
+    <div class="result-box" id="result-box"></div>
+
+    <div class="history-panel">
+        <h3>Kết Quả Đã Lưu Trên Thiết Bị Này</h3>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Thời gian</th>
+                        <th>MSSV</th>
+                        <th>Họ và tên</th>
+                        <th>Lớp</th>
+                        <th>Mã đề</th>
+                        <th>Đúng</th>
+                        <th>Điểm (10)</th>
+                    </tr>
+                </thead>
+                <tbody id="history-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Dán URL Web App Google Apps Script của thầy vào đây để thu toàn bộ kết quả về 1 file Google Sheets
+    const SHEETS_WEBHOOK_URL = "DAN_URL_WEB_APP_GOOGLE_APPS_SCRIPT_VAO_DAY";
+
+    const STORAGE_KEY = "vl1_c3_c4_exam_results_v2";
+    const NUM_QUESTIONS = 20;
+    const LABELS = ["A", "B", "C", "D"];
+
+    // Ngân hàng 60 câu hỏi: 30 câu Chương 3 + 30 câu Chương 4
+    const questionBank = [
+        // ================= CHƯƠNG 3 (30 CÂU) =================
+        { q: "[C3] Định luật I Newton khẳng định điều gì?", opts: ["Vật giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều khi hợp lực bằng 0", "Gia tốc của vật tỉ lệ thuận với hợp lực tác dụng", "Lực và phản lực luôn cùng đặt vào một vật", "Mọi vật đều có xu hướng chuyển động tròn đều"], ans: 0 },
+        { q: "[C3] Đại lượng vật lý đặc trưng cho mức độ quán tính của một vật là:", opts: ["Khối lượng", "Vận tốc", "Quãng đường", "Trọng lực"], ans: 0 },
+        { q: "[C3] Theo định luật II Newton, biểu thức liên hệ giữa hợp lực F, khối lượng m và gia tốc a là:", opts: ["a = F / m", "F = m / a", "a = m · F", "F = m · v"], ans: 0 },
+        { q: "[C3] Đơn vị của lực trong hệ đo lường quốc tế SI là:", opts: ["Newton (N)", "Joule (J)", "Kilogram (kg)", "Watt (W)"], ans: 0 },
+        { q: "[C3] Hệ quy chiếu gắn với mặt đất trong các bài toán cơ học thông thường được xem là:", opts: ["Hệ quy chiếu quán tính gần đúng", "Hệ quy chiếu phi quán tính tuyệt đối", "Hệ quy chiếu chuyển động thẳng nhanh dần đều", "Hệ quy chiếu quay tròn đều"], ans: 0 },
+        { q: "[C3] Khi hợp lực tác dụng lên vật không đổi và khác 0, vật sẽ:", opts: ["Chuyển động thẳng biến đổi đều (nếu lực cùng phương vận tốc)", "Luôn chuyển động tròn đều", "Luôn đứng yên", "Chuyển động với tốc độ không đổi theo quỹ đạo cong bất kỳ"], ans: 0 },
+        { q: "[C3] Theo định luật III Newton, lực F_AB do vật A tác dụng lên vật B và lực F_BA do vật B tác dụng lên vật A có đặc điểm:", opts: ["Cùng giá, cùng độ lớn, ngược chiều nhưng đặt vào hai vật khác nhau", "Cùng giá, cùng độ lớn, cùng chiều và đặt vào cùng một vật", "Khác độ lớn khi hai vật có khối lượng khác nhau", "Vuông góc với nhau"], ans: 0 },
+        { q: "[C3] Tại sao lực và phản lực trong định luật III Newton không triệt tiêu nhau?", opts: ["Vì chúng đặt vào hai vật khác nhau", "Vì chúng có độ lớn khác nhau", "Vì chúng có phương vuông góc nhau", "Vì phản lực luôn nhỏ hơn lực tác dụng"], ans: 0 },
+        { q: "[C3] Trọng lực tác dụng lên một vật gần mặt đất có phương và chiều:", opts: ["Thẳng đứng, hướng xuống dưới", "Nằm ngang, hướng vào tâm Trái Đất", "Vuông góc với mặt tiếp xúc", "Trùng với chiều chuyển động của vật"], ans: 0 },
+        { q: "[C3] Độ lớn trọng lực tác dụng lên vật khối lượng m tại nơi có gia tốc rơi tự do g là:", opts: ["P = m·g", "P = m / g", "P = g / m", "P = m·g²"], ans: 0 },
+        { q: "[C3] Phản lực pháp tuyến N của mặt phẳng đỡ tác dụng lên vật luôn có phương:", opts: ["Vuông góc với bề mặt tiếp xúc", "Song song với bề mặt tiếp xúc", "Thẳng đứng hướng lên trong mọi trường hợp", "Trùng với lực kéo"], ans: 0 },
+        { q: "[C3] Lực ma sát nghỉ cực đại phụ thuộc vào:", opts: ["Áp lực pháp tuyến và bản chất, trạng thái hai bề mặt tiếp xúc", "Diện tích bề mặt tiếp xúc", "Vận tốc tương đối giữa hai vật", "Khối lượng riêng của vật"], ans: 0 },
+        { q: "[C3] Công thức tính độ lớn lực ma sát trượt là:", opts: ["F_mst = μ_t · N", "F_mst = μ_t / N", "F_mst = μ_t · m · g²", "F_mst = N / μ_t"], ans: 0 },
+        { q: "[C3] Hệ số ma sát trượt μ_t là đại lượng:", opts: ["Không có đơn vị, phụ thuộc vật liệu và tình trạng hai bề mặt", "Có đơn vị là N", "Có đơn vị là N/m", "Luôn lớn hơn 1"], ans: 0 },
+        { q: "[C3] Lực ma sát trượt có tác dụng:", opts: ["Cản trở chuyển động trượt tương đối giữa hai bề mặt tiếp xúc", "Luôn thúc đẩy vật chuyển động nhanh hơn", "Giữ vật đứng yên trên mặt nghiêng", "Làm tăng khối lượng của vật"], ans: 0 },
+        { q: "[C3] Trong chuyển động tròn đều bán kính R với tốc độ v, độ lớn gia tốc hướng tâm là:", opts: ["a_ht = v² / R", "a_ht = v / R", "a_ht = v·R", "a_ht = v² · R"], ans: 0 },
+        { q: "[C3] Lực hướng tâm trong chuyển động tròn đều có đặc điểm:", opts: ["Luôn hướng vào tâm quỹ đạo và vuông góc với vectơ vận tốc", "Luôn tiếp tuyến với quỹ đạo", "Làm tăng độ lớn vận tốc của vật", "Bằng không vì vật chuyển động đều"], ans: 0 },
+        { q: "[C3] Một vật khối lượng m chuyển động tròn đều với tốc độ góc ω trên quỹ đạo bán kính R. Lực hướng tâm có độ lớn:", opts: ["F_ht = m·ω²·R", "F_ht = m·ω·R", "F_ht = m·ω² / R", "F_ht = m·ω / R²"], ans: 0 },
+        { q: "[C3] Khi ô tô vào cua tròn với tốc độ quá lớn trên đường ngang, xe dễ bị trượt văng ra ngoài vì:", opts: ["Lực ma sát ngang giữa lốp và mặt đường không đủ cung cấp lực hướng tâm cần thiết", "Khối lượng xe giảm đột ngột", "Gia tốc rơi tự do tăng lên", "Phản lực của mặt đường bằng 0"], ans: 0 },
+        { q: "[C3] Lực đàn hồi của lò xo tuân theo định luật Hooke có độ lớn tỉ lệ thuận với:", opts: ["Độ biến dạng |Δl| của lò xo (trong giới hạn đàn hồi)", "Chiều dài tự nhiên l₀ của lò xo", "Khối lượng vật treo vào lò xo", "Gia tốc của vật treo"], ans: 0 },
+        { q: "[C3] Biểu thức định luật Hooke cho độ lớn lực đàn hồi của lò xo là:", opts: ["F_đh = k·|Δl|", "F_đh = k / |Δl|", "F_đh = k·(Δl)²", "F_đh = m·k·|Δl|"], ans: 0 },
+        { q: "[C3] Đơn vị của độ cứng k của lò xo trong hệ SI là:", opts: ["N/m", "N·m", "J/m", "kg/s"], ans: 0 },
+        { q: "[C3] Khi một thang máy đi lên nhanh dần đều, lực nén của người đứng trong thang máy lên sàn thang máy sẽ:", opts: ["Lớn hơn trọng lực của người đó", "Nhỏ hơn trọng lực của người đó", "Bằng đúng trọng lực của người đó", "Bằng không"], ans: 0 },
+        { q: "[C3] Khi thang máy rơi tự do (đứt cáp, bỏ qua ma sát), người bên trong thang máy ở trạng thái:", opts: ["Không trọng lượng (biểu kiến N = 0)", "Nặng gấp đôi bình thường", "Bị ép mạnh xuống sàn", "Chuyển động thẳng đều"], ans: 0 },
+        { q: "[C3] Lực căng của sợi dây không giãn, khối lượng không đáng kể luôn có chiều:", opts: ["Dọc theo sợi dây và hướng từ điểm đặt lực ra phía dây", "Vuông góc với sợi dây", "Hướng vào tâm quỹ đạo của vật", "Luôn thẳng đứng lên trên"], ans: 0 },
+        { q: "[C3] Một vật đặt trên mặt phẳng nghiêng góc α so với phương ngang. Thành phần trọng lực vuông góc với mặt phẳng nghiêng là:", opts: ["P_n = P·cos(α)", "P_n = P·sin(α)", "P_n = P·tan(α)", "P_n = P / cos(α)"], ans: 0 },
+        { q: "[C3] Thành phần trọng lực song song với mặt phẳng nghiêng góc α (hướng xuống chân dốc) là:", opts: ["P_t = P·sin(α)", "P_t = P·cos(α)", "P_t = P·cot(α)", "P_t = P / sin(α)"], ans: 0 },
+        { q: "[C3] Lực quán tính xuất hiện trong hệ quy chiếu phi quán tính chuyển động tịnh tiến với gia tốc a₀ tác dụng lên vật khối lượng m có biểu thức:", opts: ["F_qt = -m·a₀", "F_qt = m·a₀", "F_qt = m / a₀", "F_qt = -m / a₀"], ans: 0 },
+        { q: "[C3] Trong chuyển động của con lắc nón đều, hợp lực của trọng lực và lực căng dây đóng vai trò là:", opts: ["Lực hướng tâm giữ vật chuyển động tròn đều trên mặt phẳng ngang", "Lực ma sát làm tắt dần chuyển động", "Lực đàn hồi làm dây giãn ra", "Hợp lực bằng không"], ans: 0 },
+        { q: "[C3] Yếu tố nào sau đây KHÔNG làm thay đổi khối lượng riêng của một vật rắn đồng chất trong điều kiện thường?", opts: ["Chia vật thành hai phần nhỏ hơn", "Thay đổi nhiệt độ của vật", "Thay đổi áp suất tác dụng lên vật", "Thay đổi cấu trúc tinh thể của vật"], ans: 0 },
+
+        // ================= CHƯƠNG 4 (30 CÂU) =================
+        { q: "[C4] Công cơ học của lực không đổi F khi điểm đặt dịch chuyển một đoạn s hợp với hướng của F góc α là:", opts: ["A = F·s·cos(α)", "A = F·s·sin(α)", "A = F·s·tan(α)", "A = (F·cos α) / s"], ans: 0 },
+        { q: "[C4] Khi góc α giữa lực F và hướng dịch chuyển là góc nhọn (0° ≤ α < 90°), công của lực là:", opts: ["Công dương (A > 0)", "Công âm (A < 0)", "Bằng không (A = 0)", "Không xác định"], ans: 0 },
+        { q: "[C4] Khi lực tác dụng vuông góc với phương dịch chuyển (α = 90°), công của lực đó bằng:", opts: ["0", "F·s", "-F·s", "0,5·F·s"], ans: 0 },
+        { q: "[C4] Đơn vị của công cơ học trong hệ SI là:", opts: ["Joule (J)", "Watt (W)", "Newton (N)", "Pascal (Pa)"], ans: 0 },
+        { q: "[C4] Công suất trung bình trong khoảng thời gian Δt khi thực hiện công A được tính bằng:", opts: ["P_tb = A / Δt", "P_tb = A · Δt", "P_tb = Δt / A", "P_tb = A · v"], ans: 0 },
+        { q: "[C4] Đơn vị của công suất trong hệ SI là:", opts: ["Watt (W)", "Joule (J)", "N·m/s²", "kg·m/s"], ans: 0 },
+        { q: "[C4] Công suất tức thời của lực F tác dụng lên vật đang chuyển động với vận tốc v là:", opts: ["P = F·v·cos(α)", "P = F / v", "P = (F·v) / t", "P = m·v² / (2t)"], ans: 0 },
+        { q: "[C4] Động năng của vật khối lượng m chuyển động với tốc độ v được xác định bởi công thức:", opts: ["Wđ = (1/2)m·v²", "Wđ = m·v²", "Wđ = (1/2)m·v", "Wđ = m·g·h"], ans: 0 },
+        { q: "[C4] Nếu tốc độ của một vật tăng gấp đôi (khối lượng không đổi), động năng của vật sẽ:", opts: ["Tăng gấp 4 lần", "Tăng gấp 2 lần", "Không thay đổi", "Giảm 4 lần"], ans: 0 },
+        { q: "[C4] Định lý động năng phát biểu rằng độ biến thiên động năng của chất điểm trong một quá trình bằng:", opts: ["Tổng công của tất cả các ngoại lực tác dụng lên chất điểm trong quá trình đó", "Công của riêng trọng lực", "Công suất trung bình nhân thời gian", "Động lượng của chất điểm"], ans: 0 },
+        { q: "[C4] Thế năng trọng trường của vật khối lượng m ở độ cao z so với mốc thế năng (gia tốc trọng trường g) là:", opts: ["Wt = m·g·z", "Wt = (1/2)m·g·z²", "Wt = m·g / z", "Wt = m·z / g"], ans: 0 },
+        { q: "[C4] Giá trị thế năng trọng trường của một vật phụ thuộc vào:", opts: ["Việc chọn mốc thế năng (mặt chuẩn)", "Quỹ đạo chuyển động của vật", "Vận tốc tức thời của vật", "Khối lượng riêng của vật"], ans: 0 },
+        { q: "[C4] Thế năng đàn hồi của lò xo có độ cứng k khi bị biến dạng đoạn x (so với trạng thái tự nhiên) là:", opts: ["Wđh = (1/2)k·x²", "Wđh = k·x²", "Wđh = (1/2)k·x", "Wđh = k / x"], ans: 0 },
+        { q: "[C4] Lực thế (lực bảo toàn) là lực có đặc điểm:", opts: ["Công của nó không phụ thuộc vào dạng đường đi, chỉ phụ thuộc vị trí đầu và cuối", "Công trên mọi đường đi kín đều khác 0", "Luôn sinh công âm", "Không có thế năng tương ứng"], ans: 0 },
+        { q: "[C4] Lực nào sau đây là lực KHÔNG bảo toàn (lực phi thế)?", opts: ["Lực ma sát trượt", "Trọng lực", "Lực đàn hồi của lò xo", "Lực hấp dẫn"], ans: 0 },
+        { q: "[C4] Cơ năng của một vật bằng:", opts: ["Tổng động năng và thế năng của vật (W = Wđ + Wt)", "Hiệu giữa động năng và thế năng", "Tích của động năng và thế năng", "Tổng động năng và động lượng"], ans: 0 },
+        { q: "[C4] Cơ năng của một vật chuyển động chỉ dưới tác dụng của trọng lực hoặc lực đàn hồi (không có lực ma sát, lực cản) sẽ:", opts: ["Được bảo toàn", "Tăng dần theo thời gian", "Giảm dần theo thời gian", "Luôn bằng 0"], ans: 0 },
+        { q: "[C4] Động lượng của chất điểm khối lượng m chuyển động với vận tốc v được định nghĩa là:", opts: ["p = m·v", "p = (1/2)m·v²", "p = m·a", "p = F·t"], ans: 0 },
+        { q: "[C4] Động lượng là đại lượng:", opts: ["Vectơ cùng hướng với vectơ vận tốc", "Vô hướng luôn dương", "Vectơ vuông góc với vận tốc", "Vô hướng phụ thuộc độ cao"], ans: 0 },
+        { q: "[C4] Xung lượng của lực F tác dụng lên vật trong khoảng thời gian Δt là:", opts: ["J = F·Δt", "J = F / Δt", "J = F·s", "J = m·v² / 2"], ans: 0 },
+        { q: "[C4] Dạng tổng quát của định luật II Newton theo động lượng là:", opts: ["dp / dt = F_hợp_lực", "dF / dt = p", "p = F / t", "dp / dt = m·g"], ans: 0 },
+        { q: "[C4] Trong một hệ kín (hệ cô lập, tổng ngoại lực tác dụng lên hệ bằng 0), đại lượng nào sau đây được bảo toàn?", opts: ["Tổng vectơ động lượng của hệ", "Tổng động năng của hệ", "Tổng thế năng của hệ", "Nhiệt độ của các vật trong hệ"], ans: 0 },
+        { q: "[C4] Trong va chạm mềm giữa hai vật chuyển động trên mặt phẳng ngang nhẵn, sau va chạm hai vật dính vào nhau và chuyển động cùng vận tốc. Đại lượng nào của hệ được bảo toàn?", opts: ["Động lượng của hệ", "Động năng của hệ", "Cơ năng của hệ", "Tốc độ riêng của từng vật"], ans: 0 },
+        { q: "[C4] Trong va chạm đàn hồi xuyên tâm giữa hai vật (bỏ qua ma sát, ngoại lực), hệ bảo toàn cả:", opts: ["Động lượng và động năng", "Động lượng và nhiệt năng", "Động năng và thế năng hấp dẫn", "Khối lượng và lực tương tác"], ans: 0 },
+        { q: "[C4] Công của trọng lực khi vật khối lượng m rơi thẳng đứng từ độ cao z₁ xuống độ cao z₂ (z₁ > z₂) là:", opts: ["A_P = m·g·(z₁ - z₂)", "A_P = m·g·(z₂ - z₁)", "A_P = -m·g·(z₁ - z₂)", "A_P = 0"], ans: 0 },
+        { q: "[C4] Công của trọng lực trên một đường cong kín bất kỳ luôn:", opts: ["Bằng 0", "Bằng 2·m·g·h", "Bằng m·g·h", "Phụ thuộc chiều dài đường đi"], ans: 0 },
+        { q: "[C4] Một vật khối lượng 2 kg chuyển động thẳng với vận tốc 3 m/s. Động năng của vật là:", opts: ["9 J", "6 J", "18 J", "3 J"], ans: 0 },
+        { q: "[C4] Một vật khối lượng 1,5 kg chuyển động với vận tốc 4 m/s. Độ lớn động lượng của vật là:", opts: ["6 kg·m/s", "12 kg·m/s", "24 kg·m/s", "3 kg·m/s"], ans: 0 },
+        { q: "[C4] Một lực không đổi có độ lớn 10 N kéo vật dịch chuyển 5 m theo phương hợp với lực góc 60° (cos 60° = 0,5). Công của lực là:", opts: ["25 J", "50 J", "43,3 J", "12,5 J"], ans: 0 },
+        { q: "[C4] Một động cơ thực hiện công 1200 J trong 4 giây. Công suất trung bình của động cơ là:", opts: ["300 W", "4800 W", "1204 W", "0,0033 W"], ans: 0 }
+    ];
+
+    let activeExam = [];
+    let userAnswers = {};
+    let submitted = false;
+
+    function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function generateNewExam() {
+        submitted = false;
+        userAnswers = {};
+        document.getElementById("result-box").style.display = "none";
+        document.getElementById("submit-btn").disabled = false;
+        document.getElementById("score-live").innerText = "Trạng thái: Đang làm bài";
+
+        const code = "DE-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+        document.getElementById("exam-code").innerText = code;
+
+        const picked = shuffleArray(questionBank).slice(0, NUM_QUESTIONS);
+
+        activeExam = picked.map((item, idx) => {
+            const withFlag = item.opts.map((text, origIdx) => ({
+                text,
+                isCorrect: origIdx === item.ans
+            }));
+            const shuffledOpts = shuffleArray(withFlag);
+            const newAnsIdx = shuffledOpts.findIndex(o => o.isCorrect);
+            return {
+                displayNum: idx + 1,
+                q: item.q,
+                opts: shuffledOpts.map(o => o.text),
+                ans: newAnsIdx
+            };
+        });
+
+        renderExam();
+        updateProgress();
+    }
+
+    function renderExam() {
+        const container = document.getElementById("questions-container");
+        container.innerHTML = "";
+
+        activeExam.forEach((qItem, qIdx) => {
+            const card = document.createElement("div");
+            card.className = "q-card";
+
+            const title = document.createElement("div");
+            title.className = "q-title";
+            title.innerText = `Câu ${qItem.displayNum}. ${qItem.q}`;
+            card.appendChild(title);
+
+            qItem.opts.forEach((optText, oIdx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "opt-btn";
+                btn.id = `opt-${qIdx}-${oIdx}`;
+                btn.innerText = `${LABELS[oIdx]}. ${optText}`;
+                btn.onclick = () => selectAnswer(qIdx, oIdx);
+                card.appendChild(btn);
+            });
+
+            container.appendChild(card);
+        });
+    }
+
+    function selectAnswer(qIdx, oIdx) {
+        if (submitted) return;
+        userAnswers[qIdx] = oIdx;
+
+        activeExam[qIdx].opts.forEach((_, idx) => {
+            const btn = document.getElementById(`opt-${qIdx}-${idx}`);
+            btn.classList.toggle("selected", idx === oIdx);
+        });
+        updateProgress();
+    }
+
+    function updateProgress() {
+        document.getElementById("answered-count").innerText = Object.keys(userAnswers).length;
+    }
+
+    function loadHistory() {
+        try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch {
+            return [];
+        }
+    }
+
+    function saveHistory(record) {
+        const list = loadHistory();
+        list.unshift(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        renderHistoryTable();
+    }
+
+    function renderHistoryTable() {
+        const tbody = document.getElementById("history-tbody");
+        const list = loadHistory();
+        if (!list.length) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">Chưa có bài làm nào được lưu trên máy này.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = list.map(r => `
+            <tr>
+                <td>${escapeHtml(r.timestamp)}</td>
+                <td>${escapeHtml(r.mssv)}</td>
+                <td>${escapeHtml(r.name)}</td>
+                <td>${escapeHtml(r.clazz)}</td>
+                <td><span class="badge">${escapeHtml(r.examCode)}</span></td>
+                <td>${r.correctCount}/${NUM_QUESTIONS}</td>
+                <td><strong>${r.score10}</strong></td>
+            </tr>
+        `).join("");
+    }
+
+    function escapeHtml(str) {
+        return String(str || "").replace(/[&<>"']/g, s => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[s]));
+    }
+
+    async function sendToGoogleSheets(record) {
+        if (!SHEETS_WEBHOOK_URL || SHEETS_WEBHOOK_URL.includes("DAN_URL_WEB_APP")) {
+            return "Đã lưu trên trình duyệt. Hãy dán URL Google Apps Script vào SHEETS_WEBHOOK_URL để gửi thẳng về 1 file Google Sheets.";
+        }
+        try {
+            await fetch(SHEETS_WEBHOOK_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(record)
+            });
+            return "Đã lưu trên máy và gửi kết quả về Google Sheets thành công.";
+        } catch {
+            return "Đã lưu trên máy; chưa gửi được tới Google Sheets (kiểm tra kết nối hoặc URL Web App).";
+        }
+    }
+
+    async function submitExam() {
+        if (submitted) return;
+        const nameInput = document.getElementById("sv-name");
+        const idInput = document.getElementById("sv-id");
+        const name = nameInput.value.trim();
+        const mssv = idInput.value.trim();
+
+        if (!name || !mssv) {
+            alert("Vui lòng khai báo đầy đủ Họ và tên và Mã số sinh viên (MSSV) trước khi nộp bài.");
+            if (!name) nameInput.focus();
+            else idInput.focus();
+            return;
+        }
+
+        submitted = true;
+        document.getElementById("submit-btn").disabled = true;
+        nameInput.disabled = true;
+        idInput.disabled = true;
+        document.getElementById("sv-class").disabled = true;
+
+        let correctCount = 0;
+        activeExam.forEach((qItem, qIdx) => {
+            const chosen = userAnswers[qIdx];
+            qItem.opts.forEach((_, oIdx) => {
+                const btn = document.getElementById(`opt-${qIdx}-${oIdx}`);
+                btn.disabled = true;
+                if (oIdx === qItem.ans) {
+                    btn.classList.add("correct");
+                } else if (oIdx === chosen) {
+                    btn.classList.add("wrong");
+                }
+            });
+            if (chosen === qItem.ans) correctCount++;
+        });
+
+        const score10 = ((correctCount / NUM_QUESTIONS) * 10).toFixed(2);
+        const clazz = document.getElementById("sv-class").value.trim() || "-";
+        const examCode = document.getElementById("exam-code").innerText;
+        const timestamp = new Date().toLocaleString("vi-VN");
+
+        const record = {
+            timestamp,
+            mssv,
+            name,
+            clazz,
+            examCode,
+            correctCount,
+            totalQuestions: NUM_QUESTIONS,
+            score10: Number(score10)
+        };
+
+        saveHistory(record);
+        document.getElementById("score-live").innerHTML = `Điểm: <strong>${score10}/10</strong> (${correctCount}/${NUM_QUESTIONS})`;
+
+        const resBox = document.getElementById("result-box");
+        resBox.style.display = "block";
+        resBox.innerHTML = `
+            <h3 style="margin-top:0;color:#1e3a8a;">Kết Quả Bài Làm</h3>
+            <p><strong>Họ và tên:</strong> ${escapeHtml(name)} — <strong>MSSV:</strong> ${escapeHtml(mssv)} — <strong>Lớp:</strong> ${escapeHtml(clazz)}</p>
+            <p><strong>Mã bộ đề:</strong> <span class="badge">${escapeHtml(examCode)}</span> — <strong>Thời gian nộp:</strong> ${escapeHtml(timestamp)}</p>
+            <p><strong>Số câu đúng:</strong> ${correctCount} / ${NUM_QUESTIONS} câu — <strong>Điểm hệ 10:</strong> <strong>${score10}</strong></p>
+            <div class="save-status" id="save-status-msg">Đang gửi kết quả về Google Sheets...</div>
+        `;
+
+        const statusText = await sendToGoogleSheets(record);
+        document.getElementById("save-status-msg").innerText = statusText;
+    }
+
+    function exportCSV() {
+        const list = loadHistory();
+        if (!list.length) {
+            alert("Chưa có dữ liệu kết quả để xuất CSV.");
+            return;
+        }
+        const headers = ["Thoi_gian", "MSSV", "Ho_va_ten", "Lop", "Ma_de", "So_cau_dung", "Tong_cau", "Diem_he_10"];
+        const rows = list.map(r => [
+            r.timestamp, r.mssv, r.name, r.clazz, r.examCode, r.correctCount, r.totalQuestions, r.score10
+        ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+
+        const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `ket_qua_kiem_tra_c3_c4_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function clearHistory() {
+        if (!confirm("Xóa toàn bộ kết quả đã lưu trên thiết bị này?")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        renderHistoryTable();
+    }
+
+    renderHistoryTable();
+    generateNewExam();
+</script>
+</body>
+</html>
